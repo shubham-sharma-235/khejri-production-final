@@ -283,3 +283,5 @@ These were measured on `localhost` with placeholder images. Real photography and
 - Screenshots at 390 px, 834 px and 1440 px across the key pages (stock photos replaced by a stand-in image, as the test machine can't reach the CDNs): no horizontal overflow and no console errors.
 - End-to-end browser tests with Playwright: multi-step planner (validation, date order, international phone format, prefill, guide language, review, delivered confirmation), package enquiry, URL-driven filters, empty state, and mobile navigation.
 - API tests: valid enquiry delivered to a mock CRM webhook, invalid fields (422), honeypot and too-fast submissions (400), rate limit (429), and development mode (logged, not delivered).
+#   k h e j r i - p r o d u c t i o n - f i n a l  
+ 
