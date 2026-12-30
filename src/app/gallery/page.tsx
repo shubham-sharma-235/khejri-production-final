@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/sections/PageIntro";
-import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { GalleryGrid, type GalleryItem } from "@/components/gallery/GalleryGrid";
 import { galleryAlbums, img } from "@/data/photos";
 import { buildMetadata } from "@/lib/seo";
 
@@ -12,7 +12,11 @@ export const metadata = buildMetadata({
 });
 
 export default function GalleryPage() {
-  const albums = galleryAlbums.map((a) => ({ ...a, photos: a.photos.map(img) }));
+  const albums = galleryAlbums.map((a) => ({
+    slug: a.slug,
+    name: a.name,
+    items: a.items.map((it): GalleryItem => (typeof it === "string" ? { kind: "photo", image: img(it) } : { kind: "video", src: it.video, label: it.label })),
+  }));
   return (
     <>
       <PageIntro
@@ -25,7 +29,7 @@ export default function GalleryPage() {
         }
         intro="Photos from our travellers' journeys, and the places we love to show them."
       />
-      <section className="border-t border-line py-14 pb-24 lg:py-20 lg:pb-32" aria-label="Photo albums">
+      <section className="border-t border-line py-14 pb-24 lg:py-20 lg:pb-32" aria-label="Photos and videos">
         <div className="container-site">
           <GalleryGrid albums={albums} />
           <p className="mt-12 text-[0.8125rem] text-stone">

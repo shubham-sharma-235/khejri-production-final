@@ -30,6 +30,9 @@ function commons(thumbUrl: string, pageUrl: string, alt: string, author: string)
 
 const defs = {
   /* ---------------- Khejri Journeys' own photography ---------------- */
+  // Size 0 × 0 = "use the photo's own shape" (the gallery sizes these from the file itself)
+  ourTrip1: khejri("img-1.jpeg", "On the road with Khejri Journeys", 0, 0),
+  ourTrip2: khejri("img-2.jpeg", "Travellers on a Khejri Journeys tour", 0, 0),
   pushkarFair: khejri("pushkar-fair-women.jpg", "Women in bright odhnis walking across the fairground at Pushkar in golden morning light", 1600, 975),
   cityPalaceGroup: khejri("city-palace-group.jpg", "A Khejri Journeys guide with travellers in front of the Chandra Mahal, City Palace, Jaipur", 1200, 1600),
   jantarMantarGuide: khejri("jantar-mantar-guide.jpg", "A Khejri Journeys guide with a traveller at the Jantar Mantar observatory in Jaipur", 1200, 1600),
@@ -401,10 +404,27 @@ export const placePhotos: Record<string, PhotoKey[]> = {
 };
 
 /** Gallery page — albums in display order. "Our journeys" holds only Khejri Journeys' own photos. */
-export const galleryAlbums: { slug: string; name: string; photos: PhotoKey[] }[] = [
-  { slug: "our-journeys", name: "Our journeys", photos: ["pushkarFair", "cityPalaceGroup", "jantarMantarGuide", "cityPalaceTravellers", "blockPrintingPoster"] },
-  { slug: "golden-triangle", name: "Golden Triangle", photos: ["tajFirstLight", "hawaMahal", "agraAerial", "isaKhanTomb", "tajBlueSky", "lodhiGarden", "indiaGate", "jaipurRickshaws"] },
-  { slug: "rajasthan", name: "Rajasthan", photos: ["udaipurWindow", "mehrangarh", "lakePalace", "jaisalmer", "jodhpurBlueHouse", "camelThar", "pushkarLake", "dunesGolden", "tigerWalking"] },
-  { slug: "hills", name: "Aravalli hills", photos: ["aravalliJaipur", "amberFromJaigarh", "nahargarhWalls"] },
-  { slug: "food-and-crafts", name: "Food and crafts", photos: ["textileShop", "spices", "fabrics", "indianFood", "sariMarket"] },
+/** A video in the gallery (file under /public) */
+export type GalleryVideo = { video: string; label: string };
+
+/** Gallery albums, in order. "Our journeys" (our own photos and video) always comes first. */
+export const galleryAlbums: { slug: string; name: string; items: (PhotoKey | GalleryVideo)[] }[] = [
+  {
+    slug: "our-journeys",
+    name: "Our journeys",
+    items: [
+      "ourTrip1",
+      { video: "/images/khejri/vid-1.mp4", label: "A moment from a Khejri Journeys tour" },
+      "ourTrip2",
+      "cityPalaceGroup",
+      "jantarMantarGuide",
+      "pushkarFair",
+      "cityPalaceTravellers",
+      "blockPrintingPoster",
+    ],
+  },
+  { slug: "golden-triangle", name: "Golden Triangle", items: ["tajFirstLight", "hawaMahal", "agraAerial", "isaKhanTomb", "tajBlueSky", "lodhiGarden", "indiaGate", "jaipurRickshaws"] },
+  { slug: "rajasthan", name: "Rajasthan", items: ["udaipurWindow", "mehrangarh", "lakePalace", "jaisalmer", "jodhpurBlueHouse", "camelThar", "pushkarLake", "dunesGolden", "tigerWalking"] },
+  { slug: "hills", name: "Aravalli hills", items: ["aravalliJaipur", "amberFromJaigarh", "nahargarhWalls"] },
+  { slug: "food-and-crafts", name: "Food and crafts", items: ["textileShop", "spices", "fabrics", "indianFood", "sariMarket"] },
 ];
